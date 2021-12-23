@@ -34,7 +34,7 @@
 | `nan`     | `N`-bit `nan`| `T: Float` | `T`           | No - fix | Returns quiet NaN (?) |
 | `snan`    | `N`-bit `snan`| `T: Float`| `T`           | No - fix | Signalling NaN  |
 | `signbit` | `sign(x)`    | `x: f<N>`  | `bool`        | No - fix | `true` => -ve   |
-| `fabs`    | `|x|`        | `x: f<N>`  | `T`           | No - fix |                 |
+| `fabs`    | `\|x\|`        | `x: f<N>`  | `T`           | No - fix |                 |
 | `ceil`    | `ceil(x)`    | `x: f<N>`  | `T`           | No       |                 |
 | `floor`   | `floor(x)`   | `x: f<N>`  | `T`           | No       |                 |
 | `trunc`   | `trunc(x)`   | `x: f<N>`  | `T`           | No       |                 |
