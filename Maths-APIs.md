@@ -2,6 +2,39 @@
 
 | Function  | Meaning      | Inputs     | Output        | Generic  | Notes           |
 |-----------|--------------|------------|---------------|----------|-----------------|
+| `negate`  | `-x`         | `x: T`     | `!T`          | Yes      | Uses `sub()`    |
+| `add`     | `x + y`      | `T: type, x: T, y: T`| `!T`| Yes      | Uses `@addWithOverflow()` |
+| `sub`     | `x - y`      | `T: type, x: T, y: T`| `!T`| Yes      | Uses `@subWithOverflow()` |
+| `mul`     | `x * y`      | `T: type, x: T, y: T`| `!T`| Yes      | Uses `@mulWithOverflow()` |
+| `divTrunc`| `x / y`      | `T: type, x: T, y: T`| `!T`| Yes      | Uses `@divTrunc()` |
+| `divFloor`| `x / y`      | `T: type, x: T, y: T`| `!T`| Yes      | Uses `@divFloor()` |
+| `divCeil` | `x / y`      | `T: type, x: T, y: T`| `!T`| Yes      | Uses `@ceil(x/y)` |
+| `divExact`| `x / y`      | `T: type, x: T, y: T`| `!T`| Yes      | Uses `@divTrunc()` |
+| `mod`     | `x % y`      | `T: type, x: T, y: T`| `!T`| Yes      | Uses `@mod()`   |
+| `rem`     |              | `T: type, x: T, y: T`| `!T`| Yes      | Uses `@rem()`, may be negative |
+| `shl`     | `x << y`     | `T: Int, x: T, y: U` | `T` | Yes      |                 |
+| `shlExact`| `x << y`     | `T: Int, x: T, y: U` | `!T`| Yes      |                 |
+| `shr`     | `x >> y`     | `T: Int, x: T, y: U` | `T` | Yes      |                 |
+| `rotl`    |              | `T: Uint, x: T, y: U`| `T` | Yes      | Rotate bits left |
+| `rotr`    |              | `T: Uint, x: T, y: U`| `T` | Yes      | Rotate bits right |
+| `min`     | `min(x, y)`  | `x: T, y: U`| `Min(T, U)`  | Yes      |                 |
+| `max`     | `max(x, y)`  | `x: T, y: U`| `Max(T, U)`  | Yes      |                 |
+| `min3`    | `min(x, y, z)`| `x: T, y: T, z: T`| `T`   | Yes      |                 |
+| `max3`    | `max(x, y, z)`| `x: T, y: T, z: T`| `T`   | Yes      |                 |
+| `maxInt`  |              | `T: Int`   | `comptime_int`| Yes      | Change name to `intMax()`? |
+| `minInt`  |              | `T: Int`   | `comptime_int`| Yes      | Change name to `intMin()`? |
+| `floatMax`|              | `T: Float` |               | Missing  | Add this?       |
+| `floatMin`|              | `T: Float` |               | Missing  | Add this?       |
+| `floatTrueMin`|          | `T: Float` |               | Missing  | Add this?       |
+| `floatEps`|              | `T: Float` |               | Missing  | Add this?       |
+| `floatToint`|            | `T: Float` |               | Missing  | Add this?       |
+| `floatMantissaBits`|     | `T: Float` |               | No       |                 |
+| `floatExponentBits`|     | `T: Float` |               | No       |                 |
+| `inf`     | `N`-bit `inf`| `T: Float` | `T`           | No - fix |                 |
+| `nan`     | `N`-bit `nan`| `T: Float` | `T`           | No - fix | Returns quiet NaN (?) |
+| `snan`    | `N`-bit `snan`| `T: Float`| `T`           | No - fix | Signalling NaN  |
+| `signbit` | `sign(x)`    | `x: f<N>`  | `bool`        | No - fix | `true` => -ve   |
+| `fabs`    | `|x|`        | `x: f<N>`  | `T`           | No - fix |                 |
 | `ceil`    | `ceil(x)`    | `x: f<N>`  | `T`           | No       |                 |
 | `floor`   | `floor(x)`   | `x: f<N>`  | `T`           | No       |                 |
 | `trunc`   | `trunc(x)`   | `x: f<N>`  | `T`           | No       |                 |
@@ -12,12 +45,14 @@
 | `hypot`   | `sqrt(x^2 + y^2)`| `T: type, x: T, y: T`| `T`| No    | Minimising rounding error |
 | `ldexp`   | `x * 2^n`    | `x: T, n: i32`| `T`        | Yes      | See `scalbn()`  |
 | `scalbn`  | `x * r^n`    | `x: T, n: i32`| `T`        | Yes      | Alias for `ldexp()` |
+| `frexp`   | inv `ldexp`  | `x: f<N>`  | `frac: T, exp: i32`| No - fix?|            |
+| `modf`    | `x mod 1`    | `x: f<N>`  | `frac: T, int: T`| No    |                 |
 | `exp`     | `e^x`        | `x: f<N>`  | `T`           | No       |                 |
 | `exp2`    | `2^x`        | `x: f<N>`  | `T`           | No       |                 |
 | `expm1`   | `e^x - 1`    | `x: f<N>`  | `T`           | No       | Minimising rounding error |
 | `expo2`   | `e^x / 2`    | `x: f<N>`  | `T`           | No       | Minimising rounding error |
 | `pow`     | `x^y`        | `T: type, x: T, y: T`| `T` | ish      |                 |
-| `powi`    | `p^q`        | `T: .Int, x: T, y: T`| `T` | Yes      | Integer implementation of `pow()` |
+| `powi`    | `p^q`        | `T: Int, x: T, y: T`| `T`  | Yes      | Integer implementation of `pow()` |
 | `ln`      | `ln(x)`      | `x: f<N>`  | `T`           | No       |                 |
 | `log2`    | `log_2(x)`   | `x: f<N>`  | `T`           | No       |                 |
 | `log10`   | `log_10(x)`  | `x: f<N>`  | `T`           | No       |                 |
