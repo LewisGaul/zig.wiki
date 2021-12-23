@@ -1,0 +1,1 @@
+See https://github.com/ziglang/zig/wiki/ for the actual Zig wiki - this wiki just contains some personal notes!
