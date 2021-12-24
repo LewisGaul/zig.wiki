@@ -81,6 +81,7 @@ NaNs are defined as any float with all exponent bits set, and the mantissa being
 
 A quote from the C(17) standard:
 > **Recommended practice**
+>
 > 13 If a function with one or more NaN arguments returns a NaN result, the result should be the same as one of the NaN arguments (after possible type conversion), except perhaps for the sign.
 
 This suggests that the mantissa value of an input NaN (the NaN 'payload') should be unchanged in the output NaN. The sign bit may or may not be changed (e.g. `exp(-nan) -> nan`), presumably as required for optimisation.
