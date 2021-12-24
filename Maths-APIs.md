@@ -75,9 +75,9 @@
 
 ## NaN handling
 
-In the regaular mathematical domain/range these functions behave as expected, e.g. simple cases like `exp(0) -> 1`. Infinity (positive or negative) is also a valid float, useful for things like `log(0) -> -inf`. To avoid these functions having to return error types, there is also a 'NaN' float ('Not a Number'), which is returned in cases the mathematical result is undefined, e.g. `log(-1) -> nan`.
+In the regaular mathematical domain/range these functions behave as expected, e.g. simple cases like `exp(0) -> 1`. Infinity (positive or negative) is also a valid float, useful for things like `log(0) -> -inf`. To avoid these functions having to return error types, there is also a 'NaN' float ('Not a Number'), which is returned in cases the mathematical result is undefined, e.g. `log(-1) -> nan`. If an input is NaN then the output is also NaN.
 
-NaNs are defined as any float with all exponents bits set, and the mantissa being nonzero (zero mantissa would be inf). The sign bit (highest bit) may or may not be set, but there isn't really considered to such a thing as a 'negative NaN'. Note that since the mantissa can be any nonzero value, there are *lots* of NaNs! They are generally all treated the same.
+NaNs are defined as any float with all exponent bits set, and the mantissa being nonzero (zero mantissa would be inf). The sign bit (highest bit) may or may not be set, but there isn't really considered to such a thing as a 'negative NaN'. Note that since the mantissa can be any nonzero value, there are *lots* of NaNs! They are generally all treated the same.
 
 A quote from the C(17) standard:
 > **Recommended practice**
