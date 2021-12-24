@@ -97,7 +97,7 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
   - [X] `log10()` - sanity
   - [X] `log1p()` - sanity
   - [X] `expm1()` - sanity
-  - [ ] `ln()` - boundary
+  - [X] `ln()` - boundary
   - [ ] `log2()` - boundary
   - [ ] `log10()` - boundary
   - [ ] `log1p()` - boundary
@@ -107,6 +107,7 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
 - [ ] Fix failing testcases
   - [ ] `expm1()` for certain small negative inputs
   - [ ] `exp2_32()` flushing to 0 too soon
+  - [ ] `ln64()` for positive subnormal inputs
   - [ ] Various last-digit errors
 - [ ] Move checks like `if (math.isNaN(x)) return x;` into the body of implementations for performance reasons
 - [ ] Work out what's going on with raising exceptions (e.g. `math.raiseOverflow()`)
