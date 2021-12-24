@@ -91,20 +91,25 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
 
 ## TODOs
 
-- [ ] Fix `expo2()`
-- [ ] Add missing `exp10()`
+- [ ] Fill in all missing testcases
+  - [ ] `ln()` - sanity
+  - [ ] `log2()` - sanity
+  - [ ] `log10()` - sanity
+  - [ ] `log1p()` - sanity
+  - [ ] `expm1()` - sanity
+  - [ ] `ln()` - boundary
+  - [ ] `log2()` - boundary
+  - [ ] `log10()` - boundary
+  - [ ] `log1p()` - boundary
+  - [ ] `expm1()` - boundary
+- [ ] Add comments to sanity tests
 - [ ] Tidy up Zig code, where it's been ported from C (Musl)
-- [ ] Update implementations where Musl has moved to a newer method
-  - [ ] `exp()` and/or `exp2()` (check)
+- [ ] Fix failing testcases
+  - [ ] `expm1()` for certain small negative inputs
+  - [ ] Various last-digit errors
 - [ ] Move checks like `if (math.isNaN(x)) return x;` into the body of implementations for performance reasons
 - [ ] Work out what's going on with raising exceptions (e.g. `math.raiseOverflow()`)
-- [ ] Fill in all missing testcases
-  - [ ] `ln()`
-  - [ ] `log2()`
-  - [ ] `log10()`
-  - [ ] `log1p()`
-  - [ ] `expm1()`
-  - ...
-- [ ] Add comments to sanity tests
-
-
+- [ ] Fix `expo2()`
+- [ ] Add missing `exp10()`
+- [ ] Update implementations where Musl has moved to a newer method
+  - [ ] `exp()` and/or `exp2()` (check)
