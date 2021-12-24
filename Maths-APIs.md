@@ -92,11 +92,11 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
 ## TODOs
 
 - [ ] Fill in all missing testcases
-  - [ ] `ln()` - sanity
-  - [ ] `log2()` - sanity
-  - [ ] `log10()` - sanity
-  - [ ] `log1p()` - sanity
-  - [ ] `expm1()` - sanity
+  - [X] `ln()` - sanity
+  - [X] `log2()` - sanity
+  - [X] `log10()` - sanity
+  - [X] `log1p()` - sanity
+  - [X] `expm1()` - sanity
   - [ ] `ln()` - boundary
   - [ ] `log2()` - boundary
   - [ ] `log10()` - boundary
