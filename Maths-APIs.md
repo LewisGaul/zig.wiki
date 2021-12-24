@@ -1,4 +1,4 @@
-# Maths APIs in `std.math`
+## Table of functions in `std.math`
 
 | Function  | Meaning      | Inputs     | Output        | Generic  | Notes           |
 |-----------|--------------|------------|---------------|----------|-----------------|
