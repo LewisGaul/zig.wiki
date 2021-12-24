@@ -87,3 +87,23 @@ A quote from the C(17) standard:
 This suggests that the mantissa value of an input NaN (the NaN 'payload') should be unchanged in the output NaN. The sign bit may or may not be changed (e.g. `exp(-nan) -> nan`), presumably as required for optimisation.
 
 The Zig implementations of maths functions are copied from Musl, so the behaviour with NaNs should also be copied from there. Both Musl and GCC *do not* change the sign bit on NaNs when passing into the `exp()` function, so `exp(-nan) -> -nan` for any mantissa payload (which is unchanged).
+
+
+## TODOs
+
+- [ ] Fix `expo2()`
+- [ ] Tidy up Zig code, where it's been ported from C (Musl)
+- [ ] Update implementations where Musl has moved to a newer method
+  - [ ] `exp()` and/or `exp2()` (check)
+- [ ] Move checks like `if (math.isNaN(x)) return x;` into the body of implementations for performance reasons
+- [ ] Work out what's going on with raising exceptions (e.g. `math.raiseOverflow()`)
+- [ ] Fill in all missing testcases
+  - [ ] `ln()`
+  - [ ] `log2()`
+  - [ ] `log10()`
+  - [ ] `log1p()`
+  - [ ] `expm1()`
+  - ...
+- [ ] Add comments to sanity tests
+
+
