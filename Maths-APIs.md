@@ -92,6 +92,7 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
 ## TODOs
 
 - [ ] Fix `expo2()`
+- [ ] Add missing `exp10()`
 - [ ] Tidy up Zig code, where it's been ported from C (Musl)
 - [ ] Update implementations where Musl has moved to a newer method
   - [ ] `exp()` and/or `exp2()` (check)
