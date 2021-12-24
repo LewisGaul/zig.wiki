@@ -71,3 +71,18 @@
 | `asinh`   | `arcsinh(x)` | `x: f<N>`  | `T`           | No       |                 |
 | `acosh`   | `arccosh(x)` | `x: f<N>`  | `T`           | No       |                 |
 | `atanh`   | `arctanh(x)` | `x: f<N>`  | `T`           | No       |                 |
+
+
+## NaN handling
+
+In the regaular mathematical domain/range these functions behave as expected, e.g. simple cases like `exp(0) -> 1`. Infinity (positive or negative) is also a valid float, useful for things like `log(0) -> -inf`. To avoid these functions having to return error types, there is also a 'NaN' float ('Not a Number'), which is returned in cases the mathematical result is undefined, e.g. `log(-1) -> nan`.
+
+NaNs are defined as any float with all exponents bits set, and the mantissa being nonzero (zero mantissa would be inf). The sign bit (highest bit) may or may not be set, but there isn't really considered to such a thing as a 'negative NaN'. Note that since the mantissa can be any nonzero value, there are *lots* of NaNs! They are generally all treated the same.
+
+A quote from the C(17) standard:
+> **Recommended practice**
+> 13 If a function with one or more NaN arguments returns a NaN result, the result should be the same as one of the NaN arguments (after possible type conversion), except perhaps for the sign.
+
+This suggests that the mantissa value of an input NaN (the NaN 'payload') should be unchanged in the output NaN. The sign bit may or may not be changed (e.g. `exp(-nan) -> nan`), presumably as required for optimisation.
+
+The Zig implementations of maths functions are copied from Musl, so the behaviour with NaNs should also be copied from there. Both Musl and GCC *do not* change the sign bit on NaNs when passing into the `exp()` function, so `exp(-nan) -> -nan` for any mantissa payload (which is unchanged).
