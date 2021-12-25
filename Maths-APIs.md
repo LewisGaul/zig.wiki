@@ -98,9 +98,9 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
   - [X] `log1p()` - sanity
   - [X] `expm1()` - sanity
   - [X] `ln()` - boundary
-  - [ ] `log2()` - boundary
-  - [ ] `log10()` - boundary
-  - [ ] `log1p()` - boundary
+  - [X] `log2()` - boundary
+  - [X] `log10()` - boundary
+  - [X] `log1p()` - boundary
   - [ ] `expm1()` - boundary
 - [ ] Add comments to sanity tests
 - [ ] Tidy up Zig code, where it's been ported from C (Musl)
