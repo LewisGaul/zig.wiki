@@ -104,10 +104,10 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
   - [X] `expm1()` - boundary
 - [ ] Fix failing testcases
   - [X] `expm1_32()` for certain small negative inputs
-  - [ ] `expm1_32()` flushing to inf too soon (bug in copied upstream)
+  - [ ] `expm1_32()` flushing to inf too soon (bug inherited from upstream)
   - [X] `exp2_32()` flushing to 0 too soon
   - [X] `ln64()` for positive subnormal inputs
-  - [ ] `math.e` and `math.ln2` accuracy errors
+  - [ ] `math.e` accuracy error in `exp64(1)` (off in last bit, inherited from upstream)
   - [X] Various last-bit errors (check whether consistent with Musl even if not with GCC)
 - [ ] Share 'special' testcases between f32 and f64 (etc.)
 - [ ] Add comments to sanity tests
