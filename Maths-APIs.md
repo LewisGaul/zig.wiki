@@ -106,7 +106,7 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
   - [X] `expm1_32()` for certain small negative inputs
   - [ ] `expm1_32()` flushing to inf too soon (bug in copied upstream)
   - [X] `exp2_32()` flushing to 0 too soon
-  - [ ] `ln64()` for positive subnormal inputs
+  - [X] `ln64()` for positive subnormal inputs
   - [ ] `math.e` and `math.ln2` accuracy errors
   - [ ] Various last-digit errors (check whether consistent with Musl even if not with GCC)
 - [ ] Share 'special' testcases between f32 and f64 (etc.)
