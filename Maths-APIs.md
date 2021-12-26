@@ -91,7 +91,7 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
 
 ## TODOs
 
-- [ ] Fill in all missing testcases
+- [X] Fill in all missing testcases
   - [X] `ln()` - sanity
   - [X] `log2()` - sanity
   - [X] `log10()` - sanity
@@ -101,11 +101,12 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
   - [X] `log2()` - boundary
   - [X] `log10()` - boundary
   - [X] `log1p()` - boundary
-  - [ ] `expm1()` - boundary
+  - [X] `expm1()` - boundary
 - [ ] Add comments to sanity tests
 - [ ] Tidy up Zig code, where it's been ported from C (Musl)
 - [ ] Fix failing testcases
-  - [ ] `expm1()` for certain small negative inputs
+  - [ ] `expm1_32()` for certain small negative inputs
+  - [ ] `expm1_32()` flushing to inf too soon?
   - [ ] `exp2_32()` flushing to 0 too soon
   - [ ] `ln64()` for positive subnormal inputs
   - [ ] Various last-digit errors
