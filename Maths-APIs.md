@@ -102,15 +102,18 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
   - [X] `log10()` - boundary
   - [X] `log1p()` - boundary
   - [X] `expm1()` - boundary
+- [ ] Fix failing testcases
+  - [X] `expm1_32()` for certain small negative inputs
+  - [ ] `expm1_32()` flushing to inf too soon (bug in copied upstream)
+  - [X] `exp2_32()` flushing to 0 too soon
+  - [ ] `ln64()` for positive subnormal inputs
+  - [ ] `math.e` and `math.ln2` accuracy errors
+  - [ ] Various last-digit errors (check whether consistent with Musl even if not with GCC)
+- [ ] Share 'special' testcases between f32 and f64 (etc.)
 - [ ] Add comments to sanity tests
 - [ ] Tidy up Zig code, where it's been ported from C (Musl)
-- [ ] Fix failing testcases
-  - [ ] `expm1_32()` for certain small negative inputs
-  - [ ] `expm1_32()` flushing to inf too soon?
-  - [ ] `exp2_32()` flushing to 0 too soon
-  - [ ] `ln64()` for positive subnormal inputs
-  - [ ] Various last-digit errors
 - [ ] Move checks like `if (math.isNaN(x)) return x;` into the body of implementations for performance reasons
+- [ ] Compare with other implementations such as GCC (property-based testing finds some differences in the last digit)
 - [ ] Work out what's going on with raising exceptions (e.g. `math.raiseOverflow()`)
 - [ ] Fix `expo2()`
 - [ ] Add missing `exp10()`
