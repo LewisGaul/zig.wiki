@@ -109,7 +109,7 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
   - [X] `ln64()` for positive subnormal inputs
   - [ ] `math.e` accuracy error in `exp64(1)` (off in last bit, inherited from upstream)
   - [X] Various last-bit errors (check whether consistent with Musl even if not with GCC)
-- [ ] Share 'special' testcases between f32 and f64 (etc.)
+- [X] Share 'special' testcases between f32 and f64 (etc.)
 - [ ] Add comments to sanity tests
 - [ ] Tidy up Zig code, where it's been ported from C (Musl)
 - [ ] Move checks like `if (math.isNaN(x)) return x;` into the body of implementations for performance reasons
