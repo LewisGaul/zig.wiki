@@ -114,8 +114,9 @@ The Zig implementations of maths functions are copied from Musl, so the behaviou
 - [ ] Tidy up Zig code, where it's been ported from C (Musl)
 - [ ] Move checks like `if (math.isNaN(x)) return x;` into the body of implementations for performance reasons
 - [ ] Compare with other implementations such as GCC (property-based testing finds some differences in the last digit)
-- [ ] Work out what's going on with raising exceptions (e.g. `math.raiseOverflow()`)
 - [ ] Fix `expo2()`
 - [ ] Add missing `exp10()`
 - [ ] Update implementations where Musl has moved to a newer method
   - [ ] `exp()` and/or `exp2()` (check)
+- [ ] Work out what's going on with raising exceptions (e.g. `math.raiseOverflow()`)
+- [ ] Support rounding modes??
