@@ -88,6 +88,8 @@ This suggests that the mantissa value of an input NaN (the NaN 'payload') should
 
 The Zig implementations of maths functions are copied from Musl, so the behaviour with NaNs should also be copied from there. Both Musl and GCC *do not* change the sign bit on NaNs when passing into the `exp()` function, so `exp(-nan) -> -nan` for any mantissa payload (which is unchanged).
 
+See section 6 "Infinity, NaNs, and sign bit" of IEEE-754 2008 for more details. There are some elements of Zig's NaN handling that should be tidied up, e.g. `std.math.nan()` currently returns a signalling NaN, and `std.math.snan()` returns the same thing (while there are qNaN constants, there is no `qnan()` function returning them).
+
 
 ## TODOs
 
